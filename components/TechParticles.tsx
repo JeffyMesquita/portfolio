@@ -1,7 +1,13 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { useMemo, useEffect, useState } from 'react';
+import {
+  type ComponentType,
+  type CSSProperties,
+  useMemo,
+  useEffect,
+  useState,
+} from 'react';
 import {
   SiJavascript,
   SiTypescript,
@@ -96,9 +102,16 @@ const otherTechIcons = [
   { Icon: SiPostman, color: '#FF6C37' },
 ];
 
+/** Props shape shared by react-icons `Si*` components used here */
+type SiIconComponent = ComponentType<{
+  size?: number;
+  style?: CSSProperties;
+  className?: string;
+}>;
+
 interface ParticleConfig {
   id: string;
-  Icon: typeof SiTypescript;
+  Icon: SiIconComponent;
   color: string;
   size: number;
   left: number;
@@ -199,7 +212,7 @@ export function TechParticles() {
   }, []);
 
   // Filtrar partículas baseado em isMobile, mas manter IDs estáveis
-  const otherParticles = useMemo(() => {
+  const otherParticles = useMemo((): ParticleConfig[] => {
     const particleCount = isMobile ? 15 : 34;
     return allOtherParticles.slice(0, particleCount);
   }, [isMobile, allOtherParticles]);
@@ -272,7 +285,7 @@ export function TechParticles() {
       style={{ willChange: 'transform' }}
     >
       {/* Core Stack Particles */}
-      {coreParticles.map((particle) => (
+      {coreParticles.map((particle: ParticleConfig) => (
         <motion.div
           key={particle.id}
           className="absolute z-0"
@@ -295,7 +308,7 @@ export function TechParticles() {
       ))}
 
       {/* Outras partículas */}
-      {otherParticles.map((particle) => (
+      {otherParticles.map((particle: ParticleConfig) => (
         <motion.div
           key={particle.id}
           className="absolute z-0"
