@@ -1,11 +1,15 @@
-import { motion } from 'framer-motion';
+import { CompactProjectCard, type NeonAccent } from '@/components/CompactProjectCard';
 import { TESTS_AND_STUDIES } from '@/constants/projects/tests-and-studies';
-import { ProjectCard } from '../ProjectCard';
+import { motion } from 'framer-motion';
+
+const ACCENTS: NeonAccent[] = ['cyan', 'purple', 'pink'];
+const STAGGER = ['lg:mt-0', 'lg:mt-12', 'lg:mt-6'];
 
 export function TestsAndStudies() {
   return (
     <motion.section
-      className="mb-16"
+      id="testes-e-estudos"
+      className="mb-16 scroll-mt-24"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true }}
@@ -30,50 +34,27 @@ export function TestsAndStudies() {
         Projetos desenvolvidos para testes técnicos e estudos de novas
         tecnologias, demonstrando capacidade de adaptação e aprendizado.
       </motion.p>
-      <div className="flex flex-wrap justify-center gap-7">
-        {TESTS_AND_STUDIES.map((project, index) => {
-          const side =
-            index === 0 ? '@LEFT' : index % 2 === 0 ? '@LEFT' : '@RIGHT';
-          return (
-            <motion.div
-              key={index}
-              initial={{
-                opacity: 0,
-                x: side === '@LEFT' ? -100 : 100,
-                rotateX: 20,
-                rotateZ: side === '@LEFT' ? 20 : -20,
-              }}
-              whileInView={{
-                opacity: 1,
-                x: 0,
-                rotateX: 0,
-                rotateZ: 0,
-              }}
-              viewport={{ once: true }}
-              transition={{
-                duration: 0.5,
-                delay: index * 0.1,
-              }}
-            >
-              <ProjectCard
-                title={project.title}
-                side={side}
-                shortDescription={project.subtitle}
-                moreDescription={project.description}
-                category={project.stack}
-                image={project.image}
-                repositoryType={project.repository.type}
-                repositoryLink={
-                  project.repository.type === '@PUBLIC'
-                    ? project.repository.link
-                    : null
-                }
-                deployLink={project.deploy}
-                tags={project.tags}
-              />
-            </motion.div>
-          );
-        })}
+      <div className="grid grid-cols-1 items-stretch gap-10 md:grid-cols-2 lg:grid-cols-3">
+        {TESTS_AND_STUDIES.map((project, index) => (
+          <CompactProjectCard
+            key={project.slug}
+            slug={project.slug}
+            title={project.title}
+            subtitle={project.subtitle}
+            image={project.image}
+            tags={project.tags as string[]}
+            repositoryType={project.repository.type}
+            repositoryLink={
+              project.repository.type === '@PUBLIC'
+                ? project.repository.link
+                : null
+            }
+            deployLink={project.deploy}
+            accent={ACCENTS[index % 3]}
+            staggerClass={STAGGER[index % 3]}
+            cardIndex={index}
+          />
+        ))}
       </div>
     </motion.section>
   );

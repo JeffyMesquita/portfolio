@@ -34,7 +34,7 @@ export function Footer() {
             <li>
               <Link
                 className="cursor-pointer text-neutral-700 transition hover:text-neutral-700/75"
-                href="#quemsou"
+                href="/#quemsou"
               >
                 Quem Sou
               </Link>
@@ -43,7 +43,7 @@ export function Footer() {
             <li>
               <Link
                 className="cursor-pointer text-neutral-700 transition hover:text-neutral-700/75"
-                href="#sobre"
+                href="/#sobre"
               >
                 Sobre mim
               </Link>
@@ -52,7 +52,7 @@ export function Footer() {
             <li>
               <Link
                 className="cursor-pointer text-neutral-700 transition hover:text-neutral-700/75"
-                href="#servicos"
+                href="/#servicos"
               >
                 Serviços
               </Link>
@@ -61,7 +61,7 @@ export function Footer() {
             <li>
               <Link
                 className="cursor-pointer text-neutral-700 transition hover:text-neutral-700/75"
-                href="#ferramentas"
+                href="/#ferramentas"
               >
                 Ferramentas
               </Link>
@@ -70,7 +70,7 @@ export function Footer() {
             <li>
               <Link
                 className="cursor-pointer text-neutral-700 transition hover:text-neutral-700/75"
-                href="#projetos"
+                href="/#projetos"
               >
                 Projetos
               </Link>

@@ -1,5 +1,3 @@
-export { PROJECTS } from './projects';
-
 // Links dos currículos no Google Drive
 // Para obter o link: 1) Faça upload dos arquivos no Google Drive
 // 2) Clique com botão direito > Compartilhar > Qualquer pessoa com o link

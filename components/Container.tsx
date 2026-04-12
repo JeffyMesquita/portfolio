@@ -10,7 +10,7 @@ import { RESUME_PDF_LINK, RESUME_DOCX_LINK } from '@/constants';
 export function Container() {
   return (
     <SectionVariant spaceY>
-      <section className="whoiam relative mx-auto w-10/12 overflow-x-hidden pt-4 lg:pt-16">
+      <section className="whoiam relative mx-auto w-10/12 overflow-hidden pt-4 lg:pt-16">
         <TechParticles />
         <motion.div
           className="flex flex-col items-center justify-between md:flex-row-reverse"

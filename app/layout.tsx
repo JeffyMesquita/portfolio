@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { Space_Mono } from 'next/font/google';
 import './globals.css';
 import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Providers } from './Providers';
 
 const space_mono = Space_Mono({ weight: ['400', '700'], subsets: ['latin'] });
@@ -303,6 +304,7 @@ export default function RootLayout({
       >
         <Providers>{children}</Providers>
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

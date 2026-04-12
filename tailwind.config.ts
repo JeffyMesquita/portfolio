@@ -7,6 +7,14 @@ module.exports = {
   ],
   theme: {
     extend: {
+      colors: {
+        'cyber-cyan': '#00F0FF',
+        'cyber-purple': '#BC13FE',
+        'cyber-pink': '#FF00E5',
+        'card-dark': '#0c0c0e',
+        'background-dark': '#050505',
+        'text-muted-dark': '#9CA3AF',
+      },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
         'gradient-conic':

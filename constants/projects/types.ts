@@ -86,13 +86,31 @@ type RepositoryPublic = {
 
 type Repository = RepositoryPrivate | RepositoryPublic;
 
+/** Which homepage subsection this project belongs to (for back navigation). */
+export type ProjectHubSection = 'personal' | 'landing' | 'tests';
+
+export type ProjectSolution = {
+  /** Short intro paragraph under "A Solução" (optional extra context). */
+  description: string;
+  features: string[];
+  previewImage?: string;
+};
+
 export type ProjectType = {
+  /** URL segment for `/projects/[slug]` */
+  slug: string;
   title: string;
   subtitle: string;
   stack: StackType;
   description: string;
+  /** Long-form "O Problema & Contexto" (can include line breaks). */
+  problem: string;
+  solution: ProjectSolution;
   image: string;
+  /** Optional square logo for detail header; falls back to `image` if omitted. */
+  logo?: string;
   deploy: string;
   repository: Repository;
   tags: Tags[];
+  section: ProjectHubSection;
 };
