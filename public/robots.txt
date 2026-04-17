@@ -7,4 +7,3 @@ Host: https://jeffymesquita.dev
 
 # Sitemaps
 Sitemap: https://jeffymesquita.dev/sitemap.xml
-Sitemap: https://jeffymesquita.dev.xml
