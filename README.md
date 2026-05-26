@@ -2,6 +2,12 @@ This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next
 
 ## Getting Started
 
+Copy the environment example and point the public projects client to the CRM:
+
+```bash
+NEXT_PUBLIC_CRM_API_URL=https://crmdojeffy.vercel.app
+```
+
 First, run the development server:
 
 ```bash
