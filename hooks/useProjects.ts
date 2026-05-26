@@ -2,15 +2,10 @@
 
 import { useQuery } from '@tanstack/react-query';
 import type { ProjectHubSection } from '@/constants/projects/types';
-import {
-  fetchProjectBySlug,
-  fetchProjectsBySection,
-  fetchSectionedProjects,
-} from '@/lib/projects';
+import { fetchProjectsBySection, fetchSectionedProjects } from '@/lib/projects';
 
-export const projectsQueryKeys = {
+const projectsQueryKeys = {
   all: ['projects'] as const,
-  detail: (slug: string) => [...projectsQueryKeys.all, 'detail', slug] as const,
   section: (section: ProjectHubSection, page: number, pageSize: number) =>
     [...projectsQueryKeys.all, 'section', section, page, pageSize] as const,
   sectioned: (pageSize: number) =>
@@ -36,13 +31,5 @@ export function useProjectsBySection({
   return useQuery({
     queryKey: projectsQueryKeys.section(section, page, pageSize),
     queryFn: () => fetchProjectsBySection({ page, pageSize, section }),
-  });
-}
-
-export function useProject(slug: string) {
-  return useQuery({
-    enabled: Boolean(slug),
-    queryKey: projectsQueryKeys.detail(slug),
-    queryFn: () => fetchProjectBySlug(slug),
   });
 }

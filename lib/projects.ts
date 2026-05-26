@@ -62,10 +62,21 @@ type CrmProjectResponse = {
   project: CrmProject;
 };
 
-const fallbackProjectsBySection: SectionedProjects = {
-  personal: toPage(PERSONAL_PROJECTS),
-  landing: toPage(LANDING_PAGES),
-  tests: toPage(TESTS_AND_STUDIES),
+const CRM_REQUEST_TIMEOUT_MS = 5000;
+
+class CrmRequestError extends Error {
+  constructor(
+    message: string,
+    readonly status?: number,
+  ) {
+    super(message);
+  }
+}
+
+const fallbackProjectsBySection: Record<ProjectHubSection, ProjectType[]> = {
+  personal: PERSONAL_PROJECTS,
+  landing: LANDING_PAGES,
+  tests: TESTS_AND_STUDIES,
 };
 
 const STACK_FROM_CRM: Record<string, StackType> = {
@@ -93,17 +104,15 @@ const STACK_LABEL: Record<StackType, string> = {
   '@OTHERS': 'Outros',
 };
 
-const SECTION_BACK: Record<
-  ProjectHubSection,
-  { href: string; label: string }
-> = {
-  personal: {
-    href: '/projects/personal',
-    label: 'Voltar para Projetos Pessoais',
-  },
-  landing: { href: '/projects/landing', label: 'Voltar para Landing Pages' },
-  tests: { href: '/projects/tests', label: 'Voltar para Testes e Estudos' },
-};
+const SECTION_BACK: Record<ProjectHubSection, { href: string; label: string }> =
+  {
+    personal: {
+      href: '/projects/personal',
+      label: 'Voltar para Projetos Pessoais',
+    },
+    landing: { href: '/projects/landing', label: 'Voltar para Landing Pages' },
+    tests: { href: '/projects/tests', label: 'Voltar para Testes e Estudos' },
+  };
 
 export const PROJECT_SECTION_CONTENT: Record<
   ProjectHubSection,
@@ -161,7 +170,7 @@ export async function fetchSectionedProjects(
       return sections;
     }, {} as SectionedProjects);
   } catch {
-    return fallbackProjectsBySection;
+    return getFallbackSectionedProjects(pageSize);
   }
 }
 
@@ -185,7 +194,7 @@ export async function fetchProjectsBySection({
     };
   } catch {
     return paginateFallbackProjects(
-      fallbackProjectsBySection[section].data,
+      fallbackProjectsBySection[section],
       page,
       pageSize,
     );
@@ -201,7 +210,11 @@ export async function fetchProjectBySlug(
     );
 
     return toProjectType(payload.project);
-  } catch {
+  } catch (error) {
+    if (error instanceof CrmRequestError && error.status === 404) {
+      return undefined;
+    }
+
     return getFallbackProjectBySlug(slug);
   }
 }
@@ -210,7 +223,7 @@ export function getAllProjects(): ProjectType[] {
   return [...PERSONAL_PROJECTS, ...LANDING_PAGES, ...TESTS_AND_STUDIES];
 }
 
-export function getFallbackProjectBySlug(slug: string): ProjectType | undefined {
+function getFallbackProjectBySlug(slug: string): ProjectType | undefined {
   return getAllProjects().find((project) => project.slug === slug);
 }
 
@@ -255,29 +268,43 @@ async function fetchCrm<T>(path: string): Promise<T> {
     throw new Error('NEXT_PUBLIC_CRM_API_URL is not configured.');
   }
 
-  const response = await fetch(`${baseUrl}${path}`, {
-    next: { revalidate: 60 },
-  });
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), CRM_REQUEST_TIMEOUT_MS);
+
+  let response: Response;
+
+  try {
+    response = await fetch(`${baseUrl}${path}`, {
+      next: { revalidate: 60 },
+      signal: controller.signal,
+    });
+  } catch (error) {
+    if (error instanceof DOMException && error.name === 'AbortError') {
+      throw new CrmRequestError('CRM projects request timed out.');
+    }
+
+    throw error;
+  } finally {
+    clearTimeout(timeout);
+  }
 
   if (!response.ok) {
-    throw new Error('CRM projects request failed.');
+    throw new CrmRequestError('CRM projects request failed.', response.status);
   }
 
   return response.json() as Promise<T>;
 }
 
-function toPage(projects: ProjectType[]): PublicProjectsPage {
-  return {
-    data: projects,
-    pagination: {
-      page: 1,
-      pageSize: projects.length,
-      total: projects.length,
-      totalPages: 1,
-      hasNextPage: false,
-      hasPreviousPage: false,
-    },
-  };
+function getFallbackSectionedProjects(pageSize: number): SectionedProjects {
+  return PROJECT_SECTIONS.reduce((sections, section) => {
+    sections[section] = paginateFallbackProjects(
+      fallbackProjectsBySection[section],
+      1,
+      pageSize,
+    );
+
+    return sections;
+  }, {} as SectionedProjects);
 }
 
 function paginateFallbackProjects(

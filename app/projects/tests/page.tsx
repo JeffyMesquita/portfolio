@@ -6,7 +6,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Testes e Estudos',
   description:
-    'Testes tecnicos e estudos publicados no portfolio de Jeferson Mesquita.',
+    'Testes técnicos e estudos publicados no portfólio de Jeferson Mesquita.',
 };
 
 export default function TestsProjectsPage() {

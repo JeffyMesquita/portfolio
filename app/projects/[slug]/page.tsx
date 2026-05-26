@@ -26,7 +26,7 @@ export async function generateMetadata({
   const project = await fetchProjectBySlug(params.slug);
 
   if (!project) {
-    return { title: 'Projeto nao encontrado' };
+    return { title: 'Projeto não encontrado' };
   }
 
   const title = `${project.title} | Projeto`;
