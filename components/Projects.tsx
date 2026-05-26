@@ -1,10 +1,14 @@
-import { SectionVariant } from './SectionVariant';
+'use client';
+
+import { HomeProjectSection } from '@/components/Projects/HomeProjectSection';
+import { useSectionedProjects } from '@/hooks/useProjects';
+import { PROJECT_SECTIONS } from '@/lib/projects';
 import { motion } from 'framer-motion';
-import { PersonalProjects } from './Projects/PersonalProjects';
-import { LandingPages } from './Projects/LandingPages';
-import { TestsAndStudies } from './Projects/TestsAndStudies';
+import { SectionVariant } from './SectionVariant';
 
 export function Projects() {
+  const { data, isError, isLoading } = useSectionedProjects(3);
+
   return (
     <SectionVariant spaceY>
       <motion.div
@@ -45,9 +49,15 @@ export function Projects() {
           </div>
         </div>
 
-        <PersonalProjects />
-        <LandingPages />
-        <TestsAndStudies />
+        {PROJECT_SECTIONS.map((section) => (
+          <HomeProjectSection
+            key={section}
+            isError={isError}
+            isLoading={isLoading}
+            projects={data?.[section].data ?? []}
+            section={section}
+          />
+        ))}
       </motion.div>
     </SectionVariant>
   );

@@ -1,12 +1,12 @@
+import { Footer } from '@/components/Footer';
+import { Navbar } from '@/components/Navbar';
 import { BackNavigation } from '@/components/ProjectDetails/BackNavigation';
 import { ProblemSection } from '@/components/ProjectDetails/ProblemSection';
 import { ProjectHeader } from '@/components/ProjectDetails/ProjectHeader';
 import { ProjectLinks } from '@/components/ProjectDetails/ProjectLinks';
 import { SolutionSection } from '@/components/ProjectDetails/SolutionSection';
 import { TechStackGrid } from '@/components/ProjectDetails/TechStackGrid';
-import { Footer } from '@/components/Footer';
-import { Navbar } from '@/components/Navbar';
-import { getAllProjects, getProjectBySlug } from '@/lib/projects';
+import { fetchProjectBySlug, getAllProjects } from '@/lib/projects';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
@@ -14,17 +14,24 @@ interface PageProps {
   params: { slug: string };
 }
 
+export const revalidate = 60;
+
 export function generateStaticParams(): { slug: string }[] {
-  return getAllProjects().map((p) => ({ slug: p.slug }));
+  return getAllProjects().map((project) => ({ slug: project.slug }));
 }
 
-export function generateMetadata({ params }: PageProps): Metadata {
-  const project = getProjectBySlug(params.slug);
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
+  const project = await fetchProjectBySlug(params.slug);
+
   if (!project) {
     return { title: 'Projeto não encontrado' };
   }
+
   const title = `${project.title} | Projeto`;
   const description = project.subtitle;
+
   return {
     title,
     description,
@@ -36,8 +43,9 @@ export function generateMetadata({ params }: PageProps): Metadata {
   };
 }
 
-export default function ProjectDetailPage({ params }: PageProps) {
-  const project = getProjectBySlug(params.slug);
+export default async function ProjectDetailPage({ params }: PageProps) {
+  const project = await fetchProjectBySlug(params.slug);
+
   if (!project) {
     notFound();
   }
