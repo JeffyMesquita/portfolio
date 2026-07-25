@@ -1,11 +1,10 @@
 import Image from 'next/image';
 import { AiOutlineGithub, AiOutlineLinkedin } from 'react-icons/ai';
 import { GrInstagram } from 'react-icons/gr';
-import { FiDownload } from 'react-icons/fi';
 import { SectionVariant } from './SectionVariant';
 import { TechParticles } from './TechParticles';
 import { motion } from 'framer-motion';
-import { RESUME_PDF_LINK, RESUME_DOCX_LINK } from '@/constants';
+import { ResumeDownloadControls } from './ResumeDownloadControls';
 
 export function Container() {
   return (
@@ -111,26 +110,7 @@ export function Container() {
                 >
                   E-mail
                 </a>
-                <a
-                  href={RESUME_PDF_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 whitespace-nowrap rounded-xl border-[0.5px] border-red-600 bg-red-950/40 px-2.5 py-[5px] text-xs transition duration-150 ease-in hover:bg-red-700 hover:text-white sm:gap-2 sm:px-3 sm:text-sm"
-                  aria-label="Baixar Currículo em PDF"
-                >
-                  <FiDownload className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                  <span>PDF</span>
-                </a>
-                <a
-                  href={RESUME_DOCX_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 whitespace-nowrap rounded-xl border-[0.5px] border-green-600 bg-green-950/40 px-2.5 py-[5px] text-xs transition duration-150 ease-in hover:bg-green-700 hover:text-white sm:gap-2 sm:px-3 sm:text-sm"
-                  aria-label="Baixar Currículo em DOCX"
-                >
-                  <FiDownload className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                  <span>DOCX</span>
-                </a>
+                <ResumeDownloadControls />
               </div>
             </motion.div>
           </motion.div>
