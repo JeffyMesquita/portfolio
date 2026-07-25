@@ -102,7 +102,11 @@ export function buildPublicResumeLookup(
   };
 
   for (const resume of resumes) {
-    if (!lookup[resume.locale][resume.format]) {
+    const current = lookup[resume.locale][resume.format];
+    if (
+      !current ||
+      Date.parse(resume.updatedAt) > Date.parse(current.updatedAt)
+    ) {
       lookup[resume.locale][resume.format] = resume;
     }
   }
@@ -126,7 +130,8 @@ function isPublicResumeAsset(value: unknown): value is PublicResumeAsset {
     Number.isSafeInteger(value.sizeBytes) &&
     value.sizeBytes > 0 &&
     isHttpUrl(value.downloadUrl) &&
-    typeof value.updatedAt === 'string'
+    typeof value.updatedAt === 'string' &&
+    !Number.isNaN(Date.parse(value.updatedAt))
   );
 }
 

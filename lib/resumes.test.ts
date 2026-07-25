@@ -33,8 +33,18 @@ describe('public resumes client', () => {
 
   it('keeps the newest API item when a variant is duplicated', () => {
     const lookup = buildPublicResumeLookup([
-      resume('newest', 'pt-BR', 'pdf'),
-      resume('older', 'pt-BR', 'pdf'),
+      {
+        ...resume('older', 'pt-BR', 'pdf'),
+        updatedAt: '2026-07-24T00:00:00.000Z',
+      },
+      {
+        ...resume('newest', 'pt-BR', 'pdf'),
+        updatedAt: '2026-07-25T00:00:00.000Z',
+      },
+      {
+        ...resume('oldest', 'pt-BR', 'pdf'),
+        updatedAt: '2026-07-23T00:00:00.000Z',
+      },
     ]);
 
     expect(lookup['pt-BR'].pdf?.id).toBe('newest');
@@ -52,6 +62,10 @@ describe('public resumes client', () => {
     {
       status: 'success',
       data: [{ ...resume('invalid', 'pt-BR', 'pdf'), sizeBytes: 0 }],
+    },
+    {
+      status: 'success',
+      data: [{ ...resume('invalid', 'pt-BR', 'pdf'), updatedAt: 'invalid' }],
     },
   ])('rejects an invalid API response', (payload) => {
     expect(() => parsePublicResumesResponse(payload)).toThrow(
