@@ -79,17 +79,19 @@ export function ResumeDownloadControls() {
   );
 }
 
+interface ResumeDownloadButtonProps {
+  asset?: PublicResumeAsset;
+  format: ResumeFormat;
+  isLoading: boolean;
+  locale: ResumeLocale;
+}
+
 function ResumeDownloadButton({
   asset,
   format,
   isLoading,
   locale,
-}: {
-  asset?: PublicResumeAsset;
-  format: ResumeFormat;
-  isLoading: boolean;
-  locale: ResumeLocale;
-}) {
+}: ResumeDownloadButtonProps) {
   const label = formatLabels[format];
   const localeLabel = locale === 'pt-BR' ? 'portugu\u00eas' : 'ingl\u00eas';
   const className = `inline-flex h-8 min-w-[4.5rem] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border-[0.5px] px-2.5 text-xs transition duration-150 ease-in sm:gap-2 sm:px-3 sm:text-sm ${formatStyles[format]}`;

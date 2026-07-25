@@ -4,7 +4,7 @@ export const RESUME_FORMATS = ['pdf', 'docx'] as const;
 export type ResumeLocale = (typeof RESUME_LOCALES)[number];
 export type ResumeFormat = (typeof RESUME_FORMATS)[number];
 
-export type PublicResumeAsset = {
+export interface PublicResumeAsset {
   id: string;
   locale: ResumeLocale;
   format: ResumeFormat;
@@ -14,17 +14,17 @@ export type PublicResumeAsset = {
   sizeBytes: number;
   downloadUrl: string;
   updatedAt: string;
-};
+}
 
 export type PublicResumeLookup = Record<
   ResumeLocale,
   Partial<Record<ResumeFormat, PublicResumeAsset>>
 >;
 
-type PublicResumesResponse = {
+interface PublicResumesResponse {
   status: 'success';
   data: PublicResumeAsset[];
-};
+}
 
 const CRM_REQUEST_TIMEOUT_MS = 5000;
 
@@ -32,6 +32,7 @@ class CrmResumeRequestError extends Error {
   constructor(
     message: string,
     readonly status?: number,
+    readonly cause?: unknown,
   ) {
     super(message);
   }
@@ -66,10 +67,22 @@ export async function fetchPublicResumes(): Promise<PublicResumeLookup> {
     return buildPublicResumeLookup(parsePublicResumesResponse(payload).data);
   } catch (error) {
     if (error instanceof DOMException && error.name === 'AbortError') {
-      throw new CrmResumeRequestError('CRM resumes request timed out.');
+      throw new CrmResumeRequestError(
+        'CRM resumes request timed out.',
+        undefined,
+        error,
+      );
     }
 
-    throw error;
+    if (error instanceof CrmResumeRequestError) {
+      throw error;
+    }
+
+    throw new CrmResumeRequestError(
+      'CRM resumes request failed.',
+      undefined,
+      error,
+    );
   } finally {
     clearTimeout(timeout);
   }

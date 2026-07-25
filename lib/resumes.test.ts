@@ -51,23 +51,34 @@ describe('public resumes client', () => {
   });
 
   it.each([
-    null,
-    {},
-    { status: 'error', data: [] },
-    { status: 'success', data: null },
-    {
-      status: 'success',
-      data: [{ ...resume('invalid', 'pt-BR', 'pdf'), downloadUrl: 'invalid' }],
-    },
-    {
-      status: 'success',
-      data: [{ ...resume('invalid', 'pt-BR', 'pdf'), sizeBytes: 0 }],
-    },
-    {
-      status: 'success',
-      data: [{ ...resume('invalid', 'pt-BR', 'pdf'), updatedAt: 'invalid' }],
-    },
-  ])('rejects an invalid API response', (payload) => {
+    ['null payload', null],
+    ['empty object', {}],
+    ['error status', { status: 'error', data: [] }],
+    ['null data', { status: 'success', data: null }],
+    [
+      'invalid download URL',
+      {
+        status: 'success',
+        data: [
+          { ...resume('invalid', 'pt-BR', 'pdf'), downloadUrl: 'invalid' },
+        ],
+      },
+    ],
+    [
+      'empty file',
+      {
+        status: 'success',
+        data: [{ ...resume('invalid', 'pt-BR', 'pdf'), sizeBytes: 0 }],
+      },
+    ],
+    [
+      'invalid update timestamp',
+      {
+        status: 'success',
+        data: [{ ...resume('invalid', 'pt-BR', 'pdf'), updatedAt: 'invalid' }],
+      },
+    ],
+  ])('rejects an invalid API response: %s', (_case, payload) => {
     expect(() => parsePublicResumesResponse(payload)).toThrow(
       'CRM resumes response is invalid.',
     );
