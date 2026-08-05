@@ -1,8 +1,9 @@
 'use client';
+
+import { TOOL_GROUPS, TOOLS } from '@/constants/tools';
 import { ToolCard } from '@/components/ToolCard';
 import { SectionVariant } from './SectionVariant';
 import { motion } from 'framer-motion';
-import { TOOLS } from '@/constants/tools';
 
 export function Tools() {
   return (
@@ -34,23 +35,49 @@ export function Tools() {
           As ferramentas e tecnologias que utilizo no dia a dia para
           desenvolvimento.
         </motion.p>
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {TOOLS.map((tool, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.05 }}
-            >
-          <ToolCard
-                title={tool.title}
-                description={tool.description}
-                image={tool.image}
-                link={tool.link}
-              />
-            </motion.div>
-          ))}
+
+        <div className="mt-10 space-y-10">
+          {TOOL_GROUPS.map((group) => {
+            const tools = TOOLS.filter(
+              (tool) => tool.category === group.category,
+            );
+
+            return (
+              <div key={group.category}>
+                <div className="mb-4 flex items-center gap-3">
+                  <span
+                    className="h-px w-8 bg-blue-500/70"
+                    aria-hidden="true"
+                  />
+                  <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-300">
+                    {group.label}
+                  </h2>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                  {tools.map((tool, index) => (
+                    <motion.div
+                      key={tool.title}
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{
+                        duration: 0.5,
+                        delay: index * 0.05,
+                      }}
+                    >
+                      <ToolCard
+                        title={tool.title}
+                        description={tool.description}
+                        image={tool.image}
+                        link={tool.link}
+                      />
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
         </div>
       </motion.section>
     </SectionVariant>

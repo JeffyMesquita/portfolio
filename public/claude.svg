@@ -1,0 +1,5 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' role='img' aria-labelledby='title'>
+  <title>Claude</title>
+  <rect width='64' height='64' rx='16' fill='#d97757'/>
+  <path d='M18 22c5-5 11-7 16-7 8 0 14 4 14 10 0 8-8 10-16 10-7 0-14 3-14 9 0 3 2 5 5 6' fill='none' stroke='#fff7ed' stroke-linecap='round' stroke-width='5'/>
+</svg>

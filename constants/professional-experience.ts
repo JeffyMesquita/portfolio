@@ -3,11 +3,26 @@ export interface ProfessionalExperience {
   company: string;
   location: string;
   period: string;
+  current?: boolean;
   description: string;
   responsibilities: string[];
 }
 
 export const PROFESSIONAL_EXPERIENCES: ProfessionalExperience[] = [
+  {
+    title: 'Engenheiro de Software',
+    company: 'Sys House',
+    current: true,
+    location: 'Bebedouro, São Paulo',
+    period: 'Jan/2026 - Atual',
+    description:
+      'Desenvolvimento e sustentação de soluções de software para gestão empresarial, com foco na evolução de sistemas legados, implementação de novas funcionalidades e melhoria de performance.',
+    responsibilities: [
+      'Desenvolvimento e sustentação de sistemas utilizando Delphi 7/10 e C#.',
+      'Evolução de software legado por meio da implementação de novas funcionalidades e melhorias de performance.',
+      'Participação ativa na análise de requisitos e no suporte técnico especializado, contribuindo para a estabilidade das soluções.',
+    ],
+  },
   {
     title: 'Frontend Engineer',
     company: 'HeroSpark',
@@ -52,4 +67,3 @@ export const PROFESSIONAL_EXPERIENCES: ProfessionalExperience[] = [
     ],
   },
 ];
-
