@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -12,11 +11,7 @@ interface ToolCardProps {
 export function ToolCard({ title, description, image, link }: ToolCardProps) {
   return (
     <Link href={link} target="_blank" rel="noopener noreferrer">
-      <motion.div
-        className="group flex h-24 items-center gap-4 rounded-lg bg-gray-800/50 p-4 transition-all hover:bg-gray-800/70"
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
-      >
+      <div className="group flex h-24 items-center gap-4 rounded-lg border border-transparent bg-gray-800/50 p-4 transition-[transform,background-color,border-color] duration-200 ease-out hover:-translate-y-1 hover:border-blue-500/30 hover:bg-gray-800/70 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
         <div className="relative h-12 w-12 overflow-hidden rounded-lg">
           <Image src={image} alt={title} fill className="object-contain p-1" />
         </div>
@@ -26,7 +21,7 @@ export function ToolCard({ title, description, image, link }: ToolCardProps) {
           </h3>
           <p className="text-sm text-gray-400">{description}</p>
         </div>
-      </motion.div>
+      </div>
     </Link>
   );
 }

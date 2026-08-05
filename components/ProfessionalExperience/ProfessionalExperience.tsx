@@ -38,9 +38,17 @@ export function ProfessionalExperience() {
                 <FaBriefcase className="text-xs text-white sm:text-sm" />
               </div>
               <div className="ml-3 sm:ml-4">
-                <h2 className="mb-2 text-base font-semibold text-blue-400 sm:text-lg md:text-xl">
-                  {experience.title}
-                </h2>
+                {' '}
+                <div className="mb-2 flex flex-wrap items-center gap-2">
+                  <h2 className="text-base font-semibold text-blue-400 sm:text-lg md:text-xl">
+                    {experience.title}
+                  </h2>
+                  {experience.current && (
+                    <span className="rounded-full border border-blue-400/40 bg-blue-500/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-blue-300">
+                      Atual
+                    </span>
+                  )}
+                </div>
                 <h3 className="mb-2 text-sm font-medium sm:text-base md:text-lg">
                   {experience.company}
                   {experience.location && ` – ${experience.location}`}
@@ -66,4 +74,3 @@ export function ProfessionalExperience() {
     </SectionVariant>
   );
 }
-

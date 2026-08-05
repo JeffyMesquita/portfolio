@@ -2,7 +2,14 @@
 
 import ServiceCard from '@/components/ServiceCard';
 import { FaNodeJs, FaReact } from 'react-icons/fa';
-import { SiExpo, SiNestjs, SiTypescript, SiJavascript } from 'react-icons/si';
+import {
+  SiCsharp,
+  SiDelphi,
+  SiExpo,
+  SiNestjs,
+  SiTypescript,
+  SiJavascript,
+} from 'react-icons/si';
 import { TbBrandNextjs } from 'react-icons/tb';
 import { SectionVariant } from './SectionVariant';
 import { IconType } from 'react-icons';
@@ -51,14 +58,44 @@ const services: ServiceInfo[] = [
     effectColor: 'bg-blue-400',
   },
   {
-    title: 'Javascript',
-    icon: SiJavascript,
-    iconColor: 'text-yellow-400',
-    shortDescription: 'Javascript',
-    description: 'utilizando a linguagem Javascript.',
-    linkHref: 'https://developer.mozilla.org/pt-BR/docs/Web/JavaScript',
+    title: 'NodeJs',
+    icon: FaNodeJs,
+    iconColor: 'text-green-400',
+    shortDescription: 'Desenvolvimento Backend',
+    description: 'utilizando o runtime NodeJs.',
+    linkHref: 'https://nodejs.org/en/',
     linkText: 'Saiba mais',
-    effectColor: 'bg-yellow-400',
+    effectColor: 'bg-green-400',
+  },
+  {
+    title: 'NestJs',
+    icon: SiNestjs,
+    iconColor: 'text-red-400',
+    shortDescription: 'Desenvolvimento Backend',
+    description: 'utilizando o framework NestJs.',
+    linkHref: 'https://nestjs.com/',
+    linkText: 'Saiba mais',
+    effectColor: 'bg-red-400',
+  },
+  {
+    title: 'C#',
+    icon: SiCsharp,
+    iconColor: 'text-purple-400',
+    shortDescription: 'Desenvolvimento de Sistemas',
+    description: 'utilizando a linguagem C#.',
+    linkHref: 'https://learn.microsoft.com/pt-br/dotnet/csharp/',
+    linkText: 'Saiba mais',
+    effectColor: 'bg-purple-400',
+  },
+  {
+    title: 'Delphi 7/10',
+    icon: SiDelphi,
+    iconColor: 'text-red-500',
+    shortDescription: 'Sistemas Legados',
+    description: 'na evolução e sustentação de sistemas empresariais.',
+    linkHref: 'https://www.embarcadero.com/products/delphi',
+    linkText: 'Saiba mais',
+    effectColor: 'bg-red-500',
   },
   {
     title: 'React Native',
@@ -81,24 +118,14 @@ const services: ServiceInfo[] = [
     effectColor: 'bg-zinc-950',
   },
   {
-    title: 'NodeJs',
-    icon: FaNodeJs,
-    iconColor: 'text-green-400',
-    shortDescription: 'Desenvolvimento Backend',
-    description: 'utilizando o runtime NodeJs.',
-    linkHref: 'https://nodejs.org/en/',
+    title: 'Javascript',
+    icon: SiJavascript,
+    iconColor: 'text-yellow-400',
+    shortDescription: 'Javascript',
+    description: 'utilizando a linguagem Javascript.',
+    linkHref: 'https://developer.mozilla.org/pt-BR/docs/Web/JavaScript',
     linkText: 'Saiba mais',
-    effectColor: 'bg-green-400',
-  },
-  {
-    title: 'NestJs',
-    icon: SiNestjs,
-    iconColor: 'text-red-400',
-    shortDescription: 'Desenvolvimento Backend',
-    description: 'utilizando o framework NestJs.',
-    linkHref: 'https://nestjs.com/',
-    linkText: 'Saiba mais',
-    effectColor: 'bg-red-400',
+    effectColor: 'bg-yellow-400',
   },
 ];
 
