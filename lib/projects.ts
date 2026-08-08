@@ -1,13 +1,13 @@
-import { LANDING_PAGES } from '@/constants/projects/landing-pages';
-import { PERSONAL_PROJECTS } from '@/constants/projects/personal-projects';
-import { TESTS_AND_STUDIES } from '@/constants/projects/tests-and-studies';
+import { LANDING_PAGES } from '../constants/projects/landing-pages';
+import { PERSONAL_PROJECTS } from '../constants/projects/personal-projects';
+import { TESTS_AND_STUDIES } from '../constants/projects/tests-and-studies';
 import type {
   ProjectHubSection,
   ProjectType,
   RepositoryType,
   StackType,
   Tags,
-} from '@/constants/projects/types';
+} from '../constants/projects/types';
 
 export type PublicProjectSection = ProjectHubSection;
 

@@ -1,4 +1,5 @@
 import { Footer } from '@/components/Footer';
+import { JsonLd } from '@/components/JsonLd';
 import { Navbar } from '@/components/Navbar';
 import { BackNavigation } from '@/components/ProjectDetails/BackNavigation';
 import { ProblemSection } from '@/components/ProjectDetails/ProblemSection';
@@ -7,6 +8,7 @@ import { ProjectLinks } from '@/components/ProjectDetails/ProjectLinks';
 import { SolutionSection } from '@/components/ProjectDetails/SolutionSection';
 import { TechStackGrid } from '@/components/ProjectDetails/TechStackGrid';
 import { fetchProjectBySlug, getAllProjects } from '@/lib/projects';
+import { getProjectJsonLd } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
@@ -29,16 +31,26 @@ export async function generateMetadata({
     return { title: 'Projeto não encontrado' };
   }
 
-  const title = `${project.title} | Projeto`;
+  const title = `${project.title} — Projeto`;
   const description = project.subtitle;
+  const canonical = `/projects/${project.slug}`;
 
   return {
     title,
     description,
+    alternates: { canonical },
     openGraph: {
-      title,
+      title: `${title} | Jeferson Mesquita`,
       description,
+      url: canonical,
+      type: 'article',
       images: project.image ? [{ url: project.image }] : undefined,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${title} | Jeferson Mesquita`,
+      description,
+      images: project.image ? [project.image] : undefined,
     },
   };
 }
@@ -52,6 +64,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
   return (
     <>
+      <JsonLd data={getProjectJsonLd(project)} />
       <Navbar />
       <main className="min-h-screen bg-[#131316] text-gray-100 antialiased">
         <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">

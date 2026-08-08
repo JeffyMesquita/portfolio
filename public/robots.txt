@@ -1,9 +1,0 @@
-# *
-User-agent: *
-Allow: /
-
-# Host
-Host: https://jeffymesquita.dev
-
-# Sitemaps
-Sitemap: https://jeffymesquita.dev/sitemap.xml

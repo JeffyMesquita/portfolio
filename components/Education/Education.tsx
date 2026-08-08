@@ -36,7 +36,7 @@ export function Education() {
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
       >
-        <motion.h1
+        <motion.h2
           id="educacao"
           className="mb-10 text-3xl font-bold md:text-4xl lg:text-5xl"
           initial={{ opacity: 0, y: 20 }}
@@ -45,7 +45,7 @@ export function Education() {
           transition={{ duration: 0.5, delay: 0.2 }}
         >
           Formação Acadêmica
-        </motion.h1>
+        </motion.h2>
 
         <div className="space-y-8">
           {education.map((edu, index) => (
@@ -61,10 +61,10 @@ export function Education() {
                 <FaGraduationCap className="text-white" />
               </div>
               <div className="ml-4">
-                <h2 className="mb-2 text-xl font-semibold text-blue-400">
+                <h3 className="mb-2 text-xl font-semibold text-blue-400">
                   {edu.degree}
-                </h2>
-                <h3 className="mb-2 text-lg font-medium">{edu.institution}</h3>
+                </h3>
+                <h4 className="mb-2 text-lg font-medium">{edu.institution}</h4>
                 <span className="mb-4 block text-sm text-gray-400">
                   {edu.period}
                 </span>
