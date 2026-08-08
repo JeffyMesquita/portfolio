@@ -1,0 +1,37 @@
+# Jeferson Mesquita
+
+> Portfólio oficial de Jeferson Mesquita, engenheiro de software em Bebedouro, São Paulo, Brasil. Desenvolve sites, landing pages, sistemas web e aplicativos.
+
+Jeferson Mesquita atua profissionalmente com desenvolvimento de software desde 2021. Trabalha com frontend, backend, mobile e evolução de sistemas empresariais. Atualmente é Engenheiro de Software na Sys House.
+
+## Serviços
+
+- [Criação de sites, landing pages, sistemas e aplicativos](https://jeffymesquita.dev/servicos): serviços, tecnologias, área de atendimento, perguntas frequentes e contato.
+- [Landing pages publicadas](https://jeffymesquita.dev/projects/landing): sites institucionais e páginas desenvolvidas para clientes.
+- [Sistemas e projetos pessoais](https://jeffymesquita.dev/projects/personal): aplicações web, sistemas full stack e produtos próprios.
+- [Testes e estudos](https://jeffymesquita.dev/projects/tests): projetos técnicos e estudos de novas tecnologias.
+
+## Competências
+
+- Web: React, Next.js, TypeScript, JavaScript, Tailwind CSS.
+- Backend e dados: Node.js, NestJS, C#, PostgreSQL e SQL Server.
+- Mobile: React Native e Expo.
+- Software empresarial: Delphi 7/10, análise de requisitos, sustentação de sistemas legados e melhorias de performance.
+
+## Projetos em destaque
+
+- [Ketteryn Ribeiro — Advogada](https://jeffymesquita.dev/projects/ketteryn-ribeiro-advogada): site institucional com Next.js, TypeScript, formulário de contato, SEO e design responsivo.
+- [Lucas Garcia — Nutricionista](https://jeffymesquita.dev/projects/lucas-garcia-nutricionista): site institucional responsivo com foco em apresentação de serviços e contato.
+- [FinanceTrack](https://jeffymesquita.dev/projects/financetrack): sistema web de controle financeiro com autenticação e persistência de dados.
+- [Amigo Secreto](https://jeffymesquita.dev/projects/amigo-secreto): aplicação full stack para sorteios e envio seguro dos resultados.
+
+## Identidade e contato
+
+- [Site oficial](https://jeffymesquita.dev)
+- [LinkedIn](https://www.linkedin.com/in/jeffymesquita/)
+- [GitHub](https://github.com/JeffyMesquita)
+- Localização: Bebedouro, São Paulo, Brasil.
+- Atendimento: presencial conforme disponibilidade e remoto para todo o Brasil.
+- Idioma principal: português do Brasil.
+
+Para informações atualizadas sobre disponibilidade, escopo e orçamento, use a seção de contato do site oficial.

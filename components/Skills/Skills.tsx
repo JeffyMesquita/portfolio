@@ -68,7 +68,7 @@ export function Skills() {
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
       >
-        <motion.h1
+        <motion.h2
           id="habilidades"
           className="mb-10 text-3xl font-bold md:text-4xl lg:text-5xl"
           initial={{ opacity: 0, y: 20 }}
@@ -77,7 +77,7 @@ export function Skills() {
           transition={{ duration: 0.5, delay: 0.2 }}
         >
           Experiência & Conhecimentos
-        </motion.h1>
+        </motion.h2>
 
         <div className="grid gap-8 md:grid-cols-2">
           {experiences.map((experience, index) => (
@@ -89,9 +89,9 @@ export function Skills() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
             >
-              <h2 className="mb-4 text-2xl font-semibold">
+              <h3 className="mb-4 text-2xl font-semibold">
                 {experience.title}
-              </h2>
+              </h3>
               <p className="mb-6 text-gray-300">{experience.description}</p>
               <div className="flex flex-wrap gap-2">
                 {experience.technologies.map((tech) => (

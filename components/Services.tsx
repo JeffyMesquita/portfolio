@@ -139,7 +139,7 @@ export function Services() {
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
       >
-        <motion.h1
+        <motion.h2
           id="servicos"
           className="mb-10 text-3xl font-bold md:text-4xl lg:text-5xl"
           initial={{ opacity: 0, y: 20 }}
@@ -148,7 +148,7 @@ export function Services() {
           transition={{ duration: 0.5, delay: 0.2 }}
         >
           Minha Stack
-        </motion.h1>
+        </motion.h2>
         <div className="flex flex-wrap justify-center gap-7">
           {services.map((service, index) => (
             <motion.div

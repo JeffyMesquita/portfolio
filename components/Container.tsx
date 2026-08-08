@@ -1,10 +1,10 @@
 import Image from 'next/image';
 import { AiOutlineGithub, AiOutlineLinkedin } from 'react-icons/ai';
 import { GrInstagram } from 'react-icons/gr';
-import { SectionVariant } from './SectionVariant';
-import { TechParticles } from './TechParticles';
 import { motion } from 'framer-motion';
 import { ResumeDownloadControls } from './ResumeDownloadControls';
+import { SectionVariant } from './SectionVariant';
+import { TechParticles } from './TechParticles';
 
 export function Container() {
   return (
@@ -18,16 +18,15 @@ export function Container() {
           transition={{ duration: 0.8 }}
         >
           <div className="flex items-end justify-end max-md:pt-4">
-            <div className="">
-              <Image
-                className="drop-shadow-[0_10px_8px_rgba(63, 4, 111, 0.4)] h-48 w-48 rounded-full shadow-2xl shadow-blue-950 ring-2 ring-blue-800 sm:h-64 sm:w-64 md:h-80 md:w-80 lg:h-96 lg:w-96"
-                width={384}
-                height={384}
-                src="/me.png"
-                alt="Hero Image"
-                loading="lazy"
-              />
-            </div>
+            <Image
+              className="drop-shadow-[0_10px_8px_rgba(63, 4, 111, 0.4)] h-48 w-48 rounded-full shadow-2xl shadow-blue-950 ring-2 ring-blue-800 sm:h-64 sm:w-64 md:h-80 md:w-80 lg:h-96 lg:w-96"
+              width={384}
+              height={384}
+              src="/me.png"
+              alt="Jeferson Mesquita, engenheiro de software"
+              priority
+              sizes="(max-width: 640px) 192px, (max-width: 768px) 256px, (max-width: 1024px) 320px, 384px"
+            />
           </div>
           <motion.div
             className="relative z-10 mt-5 w-full p-2 pl-0 sm:mt-20 sm:p-4 md:w-auto"
@@ -35,35 +34,39 @@ export function Container() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <h4 className="invisible -mt-8 h-0.5" id="quemsou">
+            <span className="invisible -mt-8 block h-0.5" id="quemsou">
               Quem sou?
-            </h4>
+            </span>
             <motion.p
               className="mt-8 text-xl sm:text-2xl md:text-xl lg:text-2xl xl:text-3xl"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.4 }}
             >
-              Hello!
+              Olá!
             </motion.p>
             <motion.h1
+              className="mt-2"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.6 }}
             >
-              Meu nome é{' '}
-              <strong className="text-blue-700">Jeferson Mesquita</strong>
-              <p className="text-xl sm:text-2xl md:text-xl lg:text-2xl xl:text-3xl">
-                Sou Desenvolvedor Fullstack
-              </p>
+              <span className="block text-lg sm:text-xl">Meu nome é</span>
+              <strong className="block text-3xl text-blue-700 sm:text-4xl lg:text-5xl">
+                Jeferson Mesquita
+              </strong>
+              <span className="mt-2 block text-xl sm:text-2xl md:text-xl lg:text-2xl xl:text-3xl">
+                Engenheiro de Software Full Stack
+              </span>
             </motion.h1>
             <motion.p
-              className="text-base sm:text-xl md:text-base lg:pt-6 lg:text-xl xl:text-2xl"
+              className="mt-4 max-w-2xl text-base text-gray-300 sm:text-xl md:text-base lg:pt-2 lg:text-xl xl:text-2xl"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.8 }}
             >
-              apaixonado por tecnologia e inovação.
+              Crio sites, landing pages, sistemas web e aplicativos, além de
+              evoluir soluções de software existentes.
             </motion.p>
             <motion.div
               className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center md:mt-14"
@@ -77,7 +80,8 @@ export function Container() {
                     href="https://github.com/JeffyMesquita"
                     className="opacity-75 transition duration-150 ease-in hover:text-blue-600 hover:opacity-100"
                     target="_blank"
-                    aria-label="Github"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub de Jeferson Mesquita"
                   >
                     <AiOutlineGithub size={24} />
                   </a>
@@ -87,7 +91,8 @@ export function Container() {
                     href="https://www.linkedin.com/in/jeffymesquita/"
                     className="opacity-75 transition duration-150 ease-in hover:text-blue-600 hover:opacity-100"
                     target="_blank"
-                    aria-label="Linkedin"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn de Jeferson Mesquita"
                   >
                     <AiOutlineLinkedin size={24} />
                   </a>
@@ -97,7 +102,8 @@ export function Container() {
                     href="https://www.instagram.com/jeferson.mesquita/"
                     className="opacity-75 transition duration-150 ease-in hover:text-blue-600 hover:opacity-100"
                     target="_blank"
-                    aria-label="Instagram"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram de Jeferson Mesquita"
                   >
                     <GrInstagram size={24} />
                   </a>

@@ -54,7 +54,7 @@ export function Expertise() {
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
       >
-        <motion.h1
+        <motion.h2
           id="expertise"
           className="mb-10 text-3xl font-bold md:text-4xl lg:text-5xl"
           initial={{ opacity: 0, y: 20 }}
@@ -63,7 +63,7 @@ export function Expertise() {
           transition={{ duration: 0.5, delay: 0.2 }}
         >
           Expertise
-        </motion.h1>
+        </motion.h2>
 
         <div className="space-y-4">
           {expertiseItems.map((item, index) => (
@@ -79,9 +79,9 @@ export function Expertise() {
                 onClick={() => toggleItem(index)}
                 className="flex w-full items-center justify-between gap-4 p-4 text-left transition-colors hover:bg-gray-800/70 sm:p-6"
               >
-                <h2 className="flex-1 text-base font-semibold text-blue-400 sm:text-lg md:text-xl lg:text-2xl">
+                <h3 className="flex-1 text-base font-semibold text-blue-400 sm:text-lg md:text-xl lg:text-2xl">
                   {item.title}
-                </h2>
+                </h3>
                 <motion.div
                   animate={{ rotate: openIndex === index ? 180 : 0 }}
                   transition={{ duration: 0.3 }}
@@ -114,4 +114,3 @@ export function Expertise() {
     </SectionVariant>
   );
 }
-

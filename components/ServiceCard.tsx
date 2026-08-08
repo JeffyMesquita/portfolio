@@ -30,9 +30,9 @@ export default function ServiceCard({
         className,
       )}
     >
-      <h1 className="mt-5 text-center transition-colors duration-200 group-hover:text-blue-400">
+      <h3 className="mt-5 text-center transition-colors duration-200 group-hover:text-blue-400">
         {title}
-      </h1>
+      </h3>
       <div className="mt-4 flex justify-center transition-transform duration-200 ease-out group-hover:scale-105 motion-reduce:transition-none">
         {icon}
       </div>

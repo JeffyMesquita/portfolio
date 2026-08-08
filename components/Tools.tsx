@@ -15,7 +15,7 @@ export function Tools() {
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
       >
-        <motion.h1
+        <motion.h2
           id="ferramentas"
           className="mb-10 text-3xl font-bold md:text-4xl lg:text-5xl"
           initial={{ opacity: 0, y: 20 }}
@@ -24,7 +24,7 @@ export function Tools() {
           transition={{ duration: 0.5, delay: 0.2 }}
         >
           Ferramentas
-        </motion.h1>
+        </motion.h2>
         <motion.p
           className="pt-6 text-neutral-300"
           initial={{ opacity: 0, y: 20 }}
@@ -49,9 +49,9 @@ export function Tools() {
                     className="h-px w-8 bg-blue-500/70"
                     aria-hidden="true"
                   />
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-300">
+                  <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-300">
                     {group.label}
-                  </h2>
+                  </h3>
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">

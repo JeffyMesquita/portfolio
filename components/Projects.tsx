@@ -24,7 +24,7 @@ export function Projects() {
               className="absolute -left-6 top-0 hidden h-full w-1 bg-cyber-cyan shadow-[0_0_15px_rgba(0,240,255,0.8)] sm:-left-10 sm:block"
               aria-hidden
             />
-            <motion.h1
+            <motion.h2
               className="mb-6 text-5xl font-black uppercase italic tracking-tighter md:text-7xl lg:text-8xl"
               id="projetos"
               initial={{ opacity: 0, y: 20 }}
@@ -33,8 +33,8 @@ export function Projects() {
               transition={{ duration: 0.5, delay: 0.2 }}
             >
               <span className="text-white">Projects</span>{' '}
-              <span className="text-cyber-cyan glitch-text-cyan">Hub</span>
-            </motion.h1>
+              <span className="glitch-text-cyan text-cyber-cyan">Hub</span>
+            </motion.h2>
             <motion.p
               className="max-w-3xl border-l-4 border-cyber-purple bg-white/5 py-2 pl-6 text-lg font-medium text-text-muted-dark backdrop-blur-sm md:text-xl"
               initial={{ opacity: 0, y: 16 }}
