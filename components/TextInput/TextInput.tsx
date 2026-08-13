@@ -65,7 +65,7 @@ function TextInputContent({ className, children }: TextInputContentProps) {
   return (
     <div
       className={cn(
-        'input-theme flex h-12 w-full items-center gap-3 rounded-md px-4 duration-200 focus-within:ring-2 hover:ring-2',
+        'input-theme flex min-w-0 h-12 w-full items-center gap-3 rounded-md px-4 duration-200 focus-within:ring-2 hover:ring-2',
         className,
       )}
     >
@@ -85,7 +85,7 @@ const TextInputIcon = forwardRef<HTMLDivElement, TextInputIconProps>(
     return (
       <span
         {...props}
-        className="flex items-center justify-center text-blue-600"
+        className="flex items-center justify-center text-blue-300"
         ref={innerRef}
       >
         {props.children}

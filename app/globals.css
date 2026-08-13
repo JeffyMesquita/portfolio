@@ -10,11 +10,14 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
   background-color: #131316;
   color: #ffffff;
+  max-width: 100%;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -93,7 +96,7 @@ body {
 }
 
 .input {
-  @apply w-full rounded bg-transparent px-1 py-2 text-xs text-blue-900 outline-none placeholder:text-blue-600/75 disabled:cursor-not-allowed;
+  @apply min-w-0 w-full rounded bg-transparent px-1 py-2 text-base text-blue-100 outline-none placeholder:text-blue-300/80 disabled:cursor-not-allowed;
 }
 
 .text-theme {
@@ -105,7 +108,7 @@ body {
 }
 
 .textarea {
-  @apply h-full w-full resize-none overflow-auto bg-transparent p-2 text-xs text-blue-900 outline-none placeholder:text-blue-600/75;
+  @apply min-w-0 h-full w-full resize-none overflow-auto bg-transparent p-2 text-base text-blue-100 outline-none placeholder:text-blue-300/80;
 }
 
 .button-default {
