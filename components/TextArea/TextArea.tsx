@@ -59,7 +59,7 @@ function TextAreaContent({ className, children }: TextAreaContentProps) {
   return (
     <div
       className={cn(
-        "textarea-theme rounded-md duration-200 hover:ring-2 focus:ring-2",
+        "textarea-theme min-w-0 rounded-md duration-200 hover:ring-2 focus:ring-2",
         className
       )}
     >

@@ -100,7 +100,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${space_mono.className} max-w-screen h-screen w-screen overflow-x-hidden`}
+        className={`${space_mono.className} min-h-screen w-full overflow-x-hidden`}
       >
         <Providers>{children}</Providers>
         <Analytics />
