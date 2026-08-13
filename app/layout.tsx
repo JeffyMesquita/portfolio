@@ -48,8 +48,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: '/opengraph-image.png',
-        width: 1400,
-        height: 642,
+        width: 1200,
+        height: 630,
         type: 'image/png',
         alt: 'Jeferson Mesquita, engenheiro de software full stack',
       },
@@ -63,8 +63,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: '/twitter-image.png',
-        width: 1400,
-        height: 642,
+        width: 1200,
+        height: 630,
         alt: 'Jeferson Mesquita, engenheiro de software full stack',
       },
     ],
